@@ -1,0 +1,28 @@
+# --- Ambiente Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# --- Dados e artefatos de treino (pesados, não devem ir pro git) ---
+data/
+checkpoints/
+predictions/
+outputs/
+final/
+imgs/
+*.pth
+*.pt
+output_overlay.png
+
+# --- IDE / SO ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs / experimentos ---
+wandb/
+*.log

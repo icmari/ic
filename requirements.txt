@@ -1,0 +1,28 @@
+# Dependências principais do projeto U-Net.
+# Testado com Python 3.12 (venv atual do projeto).
+#
+# IMPORTANTE - PyTorch em ambientes diferentes:
+# As versões abaixo instalam o build padrão (CPU) do PyTorch, que funciona
+# em qualquer SO/máquina. Se sua colega tiver GPU NVIDIA e quiser treinar
+# com CUDA, ela deve instalar o torch/torchvision ANTES deste arquivo,
+# apontando para o índice de wheels da NVIDIA, por exemplo (CUDA 12.1):
+#
+#   pip install torch==2.3.1 torchvision==0.18.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+#
+# Depois disso, o pip vai pular o torch/torchvision abaixo por já estarem
+# satisfeitos. Sem isso, "pip install -r requirements.txt" sozinho já
+# funciona (modo CPU, mais lento pra treinar, ok pra predição/testes).
+
+torch==2.3.1
+torchvision==0.18.1
+
+numpy==1.26.4
+Pillow==11.3.0
+matplotlib==3.10.7
+opencv-python==4.11.0.86
+tqdm==4.67.1
+
+# --- opcional ---
+# wandb        # só necessário se for adicionar logging de experimentos;
+               # não é usado em nenhum .py do projeto hoje.
