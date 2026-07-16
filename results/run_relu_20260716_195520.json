@@ -1,0 +1,38 @@
+{
+  "activation": "relu",
+  "device": "cuda",
+  "epochs": 2,
+  "batch_size": 2,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "train_samples": 30,
+  "val_samples": 5,
+  "best_val_loss": 2.7713124752044678,
+  "final_train_loss": 2.536730416615804,
+  "final_train_acc": 0.49661661783854166,
+  "final_val_acc": 0.2625630696614583,
+  "total_time_sec": 17.2277344000031,
+  "avg_epoch_time_sec": 8.61386720000155,
+  "tracemalloc_peak_mb": 10.719176,
+  "gpu_peak_mb": 847.055872,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.8195651213328046,
+      "train_acc": 0.31565755208333335,
+      "val_loss": 2.8913149356842043,
+      "val_acc": 0.48482004801432294,
+      "lr": 0.0001,
+      "epoch_time_sec": 9.69532729999628
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.536730416615804,
+      "train_acc": 0.49661661783854166,
+      "val_loss": 2.7713124752044678,
+      "val_acc": 0.2625630696614583,
+      "lr": 0.0001,
+      "epoch_time_sec": 7.161951600006432
+    }
+  ]
+}

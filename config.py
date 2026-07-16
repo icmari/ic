@@ -23,6 +23,7 @@ MASK_DIR = DATA_DIR / "masks"
 MASK_IDX_DIR = DATA_DIR / "masks_idx"
 CHECKPOINTS_DIR = ROOT_DIR / "checkpoints"
 DEFAULT_CHECKPOINT = CHECKPOINTS_DIR / "CP_best.pth"
+RESULTS_DIR = ROOT_DIR / "results"
 
 # --- Classes de cobertura do solo ---
 # RGB (0-255) da máscara anotada -> índice de classe usado pelo modelo.

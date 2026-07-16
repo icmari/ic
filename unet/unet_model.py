@@ -5,23 +5,31 @@ import torch.nn.functional as F
 
 
 class UNet(nn.Module):
-    def __init__(self, n_channels, n_classes, bilinear=False, activation="none"):
+    def __init__(self, n_channels, n_classes, bilinear=False, activation="relu", out_activation="none"):
+        """
+        activation:     ativação INTERNA, usada entre as convoluções
+                        (ex: relu, leaky_relu, elu, gelu, tanh, sigmoid, softsign).
+        out_activation: ativação aplicada à SAÍDA da rede
+                        (none, softmax, log_softmax, sigmoid). Para treino com
+                        CrossEntropyLoss deve ser "none" (a loss espera logits crus).
+        """
         super(UNet, self).__init__()
         self.n_channels = n_channels
         self.n_classes = n_classes
         self.bilinear = bilinear
         self.activation = activation
+        self.out_activation = out_activation
 
-        self.inc = DoubleConv(n_channels, 64)
-        self.down1 = Down(64, 128)
-        self.down2 = Down(128, 256)
-        self.down3 = Down(256, 512)
+        self.inc = DoubleConv(n_channels, 64, activation=activation)
+        self.down1 = Down(64, 128, activation=activation)
+        self.down2 = Down(128, 256, activation=activation)
+        self.down3 = Down(256, 512, activation=activation)
         factor = 2 if bilinear else 1
-        self.down4 = Down(512, 1024 // factor)
-        self.up1 = Up(1024, 512 // factor, bilinear)
-        self.up2 = Up(512, 256 // factor, bilinear)
-        self.up3 = Up(256, 128 // factor, bilinear)
-        self.up4 = Up(128, 64, bilinear)
+        self.down4 = Down(512, 1024 // factor, activation=activation)
+        self.up1 = Up(1024, 512 // factor, bilinear, activation=activation)
+        self.up2 = Up(512, 256 // factor, bilinear, activation=activation)
+        self.up3 = Up(256, 128 // factor, bilinear, activation=activation)
+        self.up4 = Up(128, 64, bilinear, activation=activation)
         self.outc = OutConv(64, n_classes)
 
     def forward(self, x):
@@ -37,27 +45,12 @@ class UNet(nn.Module):
 
         logits = self.outc(x)
 
-        # 🔥 ATIVAÇÃO CONTROLÁVEL
-        if self.activation == "softmax":
+        # Ativação de SAÍDA (controlável). Padrão "none" devolve logits crus.
+        if self.out_activation == "softmax":
             return F.softmax(logits, dim=1)
-
-        elif self.activation == "log_softmax":
+        elif self.out_activation == "log_softmax":
             return F.log_softmax(logits, dim=1)
-
-        elif self.activation == "sigmoid":
+        elif self.out_activation == "sigmoid":
             return torch.sigmoid(logits)
 
-        # padrão: nenhuma ativação
         return logits
-
-    def use_checkpointing(self):
-        self.inc = torch.utils.checkpoint(self.inc)
-        self.down1 = torch.utils.checkpoint(self.down1)
-        self.down2 = torch.utils.checkpoint(self.down2)
-        self.down3 = torch.utils.checkpoint(self.down3)
-        self.down4 = torch.utils.checkpoint(self.down4)
-        self.up1 = torch.utils.checkpoint(self.up1)
-        self.up2 = torch.utils.checkpoint(self.up2)
-        self.up3 = torch.utils.checkpoint(self.up3)
-        self.up4 = torch.utils.checkpoint(self.up4)
-        self.outc = torch.utils.checkpoint(self.outc)
